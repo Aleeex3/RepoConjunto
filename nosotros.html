@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sobre Nosotros - ULOAX Taxi Accesible</title>
+    
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+
+    <style>
+        /* --- ACCESIBILIDAD BASE --- */
+        html { scroll-behavior: smooth; }
+        body { 
+            color: #1a1a1a; 
+            line-height: 1.8; 
+            background-color: #ffffff; 
+            font-family: 'Poppins', Arial, sans-serif; 
+            font-size: 1.15rem;
+            transition: background 0.3s, color 0.3s; 
+        }
+        
+        a:focus, button:focus {
+            outline: 5px solid #004a99 !important;
+            outline-offset: 3px;
+        }
+
+        .header_section { 
+            background-color: #000000 !important; 
+            border-bottom: 5px solid #f4db31; 
+            padding: 10px 0;
+        }
+
+        .navbar-nav-custom {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+            margin: 0;
+            padding: 10px 0;
+        }
+
+        .nav-item-custom a {
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        /* --- BOTÓN MODO DALTÓNICO --- */
+        .access-btn {
+            background: #ffffff;
+            color: #000000;
+            border: 3px solid #f4db31;
+            padding: 8px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        /* --- ESTILOS DEL CONTENIDO --- */
+        .about_hero_modern { 
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('images/banner-bg.png');
+            background-size: cover;
+            padding: 80px 0;
+            color: #ffffff;
+            border-bottom: 4px solid #f4db31;
+        }
+        
+        .vision_card { 
+            border: 3px solid #004a99;
+            border-left: 15px solid #004a99; 
+            padding: 30px; 
+            background: #f0f7ff; 
+            margin-top: 30px;
+        }
+
+        .highlight_yellow { 
+            background-color: #f4db31; 
+            color: #000000; 
+            padding: 2px 8px; 
+            font-weight: 800;
+            text-decoration: underline;
+        }
+
+        .value-card {
+            background: #ffffff; 
+            padding: 40px; 
+            border: 2px solid #000000; 
+            border-radius: 10px; 
+            height: 100%;
+        }
+
+        /* --- MODO DALTÓNICO ACTIVO (Cambiado a VERDE) --- */
+        body.daltonico-mode {
+            background-color: #000000 !important;
+            color: #ffffff !important;
+        }
+        body.daltonico-mode .header_section { border-bottom: 5px solid #00FF00 !important; }
+        body.daltonico-mode .access-btn { background: #000; color: #fff; border-color: #00FF00; }
+        
+        /* Acentos en Verde #00FF00 */
+        body.daltonico-mode a { color: #00FF00 !important; }
+        body.daltonico-mode .about_hero_modern { border-bottom: 4px solid #00FF00 !important; }
+        body.daltonico-mode .about_hero_modern h1 span { color: #00FF00 !important; }
+        body.daltonico-mode .highlight_yellow { background-color: #00FF00 !important; color: #000 !important; }
+        
+        body.daltonico-mode .vision_card { 
+            background: #1a1a1a; 
+            border-color: #00FF00; 
+            border-left-color: #00FF00; 
+            color: #fff; 
+        }
+        body.daltonico-mode .vision_card h3 { color: #00FF00 !important; }
+        
+        body.daltonico-mode .value-card { background: #1a1a1a; border-color: #00FF00; color: #fff; }
+        body.daltonico-mode .value-card i { color: #00FF00 !important; }
+        
+        body.daltonico-mode h2 span { border-bottom-color: #00FF00 !important; }
+        body.daltonico-mode footer { border-top-color: #00FF00 !important; }
+        body.daltonico-mode footer h2 { color: #00FF00 !important; }
+        body.daltonico-mode footer .btn { background: #00FF00 !important; border-color: #fff !important; }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+        .sr-only-focusable:focus { position: static; width: auto; height: auto; background: #f4db31; color: #000; padding: 15px; z-index: 1000; }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="sr-only sr-only-focusable">Saltar al contenido principal</a>
+
+    <header class="header_section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-sm-3">
+                    <div class="logo">
+                        <a href="index.html"><img src="images/logo.png" alt="ULOAX - Inicio"></a>
+                    </div>
+                </div>
+                <nav class="col-sm-9" aria-label="Menú principal">
+                    <ul class="navbar-nav-custom">
+                        <li class="nav-item-custom"><a href="index.html">Inicio</a></li>
+                        <li class="nav-item-custom"><a href="nosotros.html" aria-current="page">Nosotros</a></li>
+                        <li class="nav-item-custom"><a href="index.html#taxis">Taxis</a></li>
+                        <li>
+                            <button onclick="toggleDaltonicMode()" class="access-btn" aria-label="Activar modo daltónico">
+                                <i class="fa fa-eye"></i> MODO DALTÓNICO
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="about_hero_modern text-center" aria-labelledby="about-heading">
+            <div class="container">
+                <h1 id="about-heading" style="font-size: 3rem; font-weight: 800;">Nuestra <span style="color: #f4db31;">Historia</span></h1>
+                <p style="max-width: 750px; margin: 20px auto; font-size: 1.4rem; font-weight: 500;">
+                    En ULOAX no solo movemos vehículos, movemos personas con <span style="text-decoration: underline;">libertad y seguridad</span>.
+                </p>
+            </div>
+        </section>
+
+        <section class="container layout_padding" style="padding: 60px 0;">
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <article>
+                        <h2 style="font-size: 2.5rem; font-weight: 700;">Innovación con <span class="highlight_yellow">Propósito</span></h2>
+                        <p class="mt-4">
+                            Desde nuestra fundación en 2026, nos propusimos un reto: <strong>eliminar las barreras del transporte público</strong>. 
+                            Entendemos que cada usuario es único, por eso capacitamos a nuestros conductores en asistencia para discapacidades físicas y visuales.
+                        </p>
+                        <div class="vision_card" role="note" aria-label="Nuestra Visión">
+                            <h3 style="font-weight: bold;">Visión 2030</h3>
+                            <p>Convertirnos en el estándar global de transporte inclusivo, donde la accesibilidad no sea un extra, sino la norma para todos.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: #f4f4f4; padding: 80px 0;" aria-labelledby="values-heading">
+            <div class="container text-center">
+                <h2 id="values-heading" style="margin-bottom: 50px; font-weight: 800;">
+                    ¿Por qué elegir <span style="border-bottom: 8px solid #f4db31;">ULOAX</span>?
+                </h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="value-card">
+                            <i class="fa fa-eye" aria-hidden="true" style="font-size: 50px; color: #004a99; margin-bottom: 20px;"></i>
+                            <h3>Accesibilidad Visual</h3>
+                            <p>Interfaz optimizada para lectores de pantalla y diseño de <strong>alto contraste</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="value-card">
+                            <i class="fa fa-wheelchair" aria-hidden="true" style="font-size: 50px; color: #004a99; margin-bottom: 20px;"></i>
+                            <h3>Movilidad Física</h3>
+                            <p>Flota 100% equipada con rampas certificadas y anclajes de seguridad.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="value-card">
+                            <i class="fa fa-users" aria-hidden="true" style="font-size: 50px; color: #004a99; margin-bottom: 20px;"></i>
+                            <h3>Trato Humano</h3>
+                            <p>Conductores expertos en lenguaje de señas y asistencia personalizada.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center" style="background: #000; color: #fff; padding: 60px 0; border-top: 5px solid #f4db31;">
+        <div class="container">
+            <h2 style="color: #f4db31;">¿Listo para tu próximo viaje?</h2>
+            <div class="mt-4">
+                <a href="index.html#contact" class="btn" style="background: #f4db31; color: #000; padding: 18px 45px; font-weight: 800; text-decoration: none; border-radius: 5px; border: 2px solid #000;">
+                    IR A CONTACTO
+                </a>
+            </div>
+            <p style="margin-top: 50px;">© 2026 ULOAX. Transporte para todas las capacidades.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica para cambiar colores
+        function toggleDaltonicMode() {
+            document.body.classList.toggle('daltonico-mode');
+            const estaActivo = document.body.classList.contains('daltonico-mode');
+            localStorage.setItem('modo-daltonico', estaActivo ? 'si' : 'no');
+        }
+
+        // Mantener el modo activo al cambiar de página
+        window.onload = function() {
+            if (localStorage.getItem('modo-daltonico') === 'si') {
+                document.body.classList.add('daltonico-mode');
+            }
+        };
+    </script>
+</body>
+</html>

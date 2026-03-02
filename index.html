@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ULOAX - Servicio de Taxi Accesible para Todos</title>
+    
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+
+    <style>
+        /* --- ACCESIBILIDAD Y ESTILOS BASE --- */
+        html { scroll-behavior: smooth; }
+        body { 
+            color: #1a1a1a; 
+            line-height: 1.8; 
+            background-color: #ffffff; 
+            transition: background 0.3s, color 0.3s; 
+        }
+
+        /* Foco ultra-visible para navegación por teclado */
+        a:focus, button:focus, input:focus {
+            outline: 5px solid #0056b3 !important;
+            outline-offset: 3px;
+        }
+
+        .header_section { 
+            background-color: #000000 !important; 
+            border-bottom: 6px solid #f4db31; 
+            padding: 15px 0;
+        }
+
+        /* Menú de navegación */
+        .navbar-nav-custom {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            list-style: none;
+            margin: 0; padding: 0; gap: 20px;
+        }
+        .nav-item-custom a {
+            color: #ffffff;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-item-custom a:hover {
+            color: #f4db31;
+            border-bottom: 3px solid #f4db31;
+        }
+
+        /* Botón Modo Daltónico */
+        .access-btn {
+            background: #ffffff;
+            color: #000000;
+            border: 3px solid #f4db31;
+            padding: 8px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .access-btn:hover { background: #f4db31; }
+
+        /* --- MODO DALTÓNICO ACTIVO (Cambiado a VERDE) --- */
+        body.daltonico-mode {
+            background-color: #000000 !important;
+            color: #ffffff !important;
+        }
+        /* Bordes y acentos en verde #00FF00 */
+        body.daltonico-mode .header_section { border-bottom: 6px solid #00FF00 !important; }
+        body.daltonico-mode .access-btn { background: #000; color: #fff; border-color: #00FF00; }
+        body.daltonico-mode a { color: #00FF00 !important; text-decoration: underline !important; }
+        
+        body.daltonico-mode .taxi_main, body.daltonico-mode .contact_bg {
+            background-color: #1a1a1a !important;
+            border: 3px solid #00FF00 !important;
+            color: #ffffff !important;
+        }
+        body.daltonico-mode .send_bt button {
+            background-color: #000 !important;
+            color: #00FF00 !important;
+            border-color: #00FF00 !important;
+        }
+
+        /* --- ESTILOS DE COMPONENTES --- */
+        .taxi_main {
+            border: 3px solid #000000;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+
+        .send_bt button {
+            background-color: #000000 !important;
+            color: #f4db31 !important;
+            border: 2px solid #f4db31 !important;
+            padding: 15px 30px;
+            width: 100%;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .send_bt button:hover { background-color: #f4db31 !important; color: #000 !important; }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+        .sr-only-focusable:focus { position: static; width: auto; height: auto; background-color: #f4db31; color: #000; padding: 20px; z-index: 1000; display: block; text-align: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="sr-only sr-only-focusable">Saltar al contenido principal</a>
+
+    <header class="header_section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-sm-3">
+                    <div class="logo">
+                        <a href="index.html"><img src="images/logo.png" alt="ULOAX - Volver al Inicio"></a>
+                    </div>
+                </div>
+                <nav class="col-sm-9" aria-label="Navegación principal">
+                    <ul class="navbar-nav-custom">
+                        <li class="nav-item-custom"><a href="index.html">Inicio</a></li>
+                        <li class="nav-item-custom"><a href="nosotros.html">Nosotros</a></li>
+                        <li class="nav-item-custom"><a href="#taxis">Taxis</a></li>
+                        <li class="nav-item-custom"><a href="#contact">Contacto</a></li>
+                        <li>
+                            <button onclick="toggleDaltonicMode()" class="access-btn">
+                                <i class="fa fa-eye"></i> MODO DALTÓNICO
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="banner_section" aria-labelledby="banner-title">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="book_now">
+                            <h1 id="banner-title" class="book_text">TU TAXI ACCESIBLE</h1>
+                            <h2 style="color: #000; background: #f4db31; display: inline-block; padding: 5px 15px; font-weight: bold;">
+                                TELÉFONO: (+71) 1234567890
+                            </h2>
+                        </div>
+                        <div class="image_1">
+                            <img src="images/img-1.png" alt="Vehículo amarillo de ULOAX equipado con rampa de acceso">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="contact_bg">
+                            <h2 class="request_text">Reserva tu viaje ahora</h2>
+                            <form id="reservaForm">
+                                <div class="form-group">
+                                    <label for="origen" style="font-weight: bold;">Punto de Origen:</label>
+                                    <input type="text" id="origen" class="form-control" placeholder="Ej: Calle Mayor 1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="destino" style="font-weight: bold;">Punto de Destino:</label>
+                                    <input type="text" id="destino" class="form-control" placeholder="Ej: Hospital General" required>
+                                </div>
+                                <div class="send_bt">
+                                    <button type="submit" id="btnBuscar">BUSCAR VEHÍCULO DISPONIBLE</button>
+                                </div>
+                            </form>
+                            <div id="mensajeEstado" style="margin-top: 15px; font-weight: bold; text-align: center;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="taxis" class="layout_padding">
+            <div class="container">
+                <h2 class="our_text">Nuestra <span style="background: #000; color: #f4db31; padding: 0 10px;">Flota Accesible</span></h2>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <article class="taxi_main">
+                            <h3>Vehículo Estándar Adaptado</h3>
+                            <p>Optimizado con alto contraste interior y espacio para perro guía.</p>
+                            <img src="images/img-2.png" alt="Taxi con señales de alta visibilidad" class="img-fluid">
+                        </article>
+                    </div>
+                    <div class="col-md-6">
+                        <article class="taxi_main">
+                            <h3>Vehículo de Movilidad Reducida</h3>
+                            <p>Equipado con rampa trasera automática y anclajes de seguridad.</p>
+                            <img src="images/img-2.png" alt="Furgoneta adaptada con rampa" class="img-fluid">
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" style="background: #000; color: #fff; padding: 60px 0; border-top: 5px solid #f4db31;">
+        <div class="container text-center">
+            <h2 style="color: #f4db31; font-size: 2.5rem;">Contacto y Asistencia</h2>
+            <div class="mt-4">
+                <a href="tel:+711234567890" style="background:#f4db31; color:#000; padding:20px 40px; font-weight:bold; text-decoration:none; border: 3px solid #fff; display: inline-block;">
+                    LLAMAR AHORA: (+71) 1234567890
+                </a>
+            </div>
+            <p style="margin-top: 40px;">© 2026 ULOAX - Compromiso con la Movilidad Universal.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Lógica del Modo Daltónico
+        function toggleDaltonicMode() {
+            document.body.classList.toggle('daltonico-mode');
+            localStorage.setItem('modoDaltonico', document.body.classList.contains('daltonico-mode') ? 'si' : 'no');
+        }
+
+        // 2. Lógica del Buscador
+        document.getElementById('reservaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const mensaje = document.getElementById('mensajeEstado');
+            const btn = document.getElementById('btnBuscar');
+            const origen = document.getElementById('origen').value;
+
+            btn.disabled = true;
+            btn.innerText = "BUSCANDO VEHÍCULO...";
+            mensaje.innerText = "Conectando con conductores cerca de su ubicación...";
+            mensaje.style.color = "#0056b3";
+
+            setTimeout(() => {
+                mensaje.innerText = "¡ÉXITO! Un vehículo adaptado llegará a " + origen + " en 5 minutos.";
+                
+                // Ajuste para que el texto sea verde neón si el modo daltónico está activo
+                if(document.body.classList.contains('daltonico-mode')){
+                    mensaje.style.color = "#00FF00";
+                } else {
+                    mensaje.style.color = "green";
+                }
+                
+                btn.disabled = false;
+                btn.innerText = "BUSCAR OTRA VEZ";
+            }, 2500);
+        });
+
+        // Cargar preferencia al inicio
+        window.onload = function() {
+            if (localStorage.getItem('modoDaltonico') === 'si') document.body.classList.add('daltonico-mode');
+        };
+    </script>
+</body>
+</html>
