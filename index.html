@@ -84,15 +84,64 @@
             color: #00FFFF !important;
             border-color: #00FFFF !important;
         }
+        body.daltonico-mode .form-control-custom {
+            background-color: #000 !important;
+            color: #fff !important;
+            border-color: #00FFFF !important;
+        }
+        body.daltonico-mode .form-group label { color: #00FFFF !important; }
 
-        /* --- ESTILOS DE COMPONENTES --- */
-        .taxi_main {
-            border: 3px solid #000000;
-            padding: 25px;
-            border-radius: 12px;
+        /* --- MEJORAS DEL FORMULARIO --- */
+        .contact_bg {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
             margin-bottom: 25px;
-            text-align: center;
-            background-color: #f9f9f9;
+        }
+
+        .request_text {
+            font-size: 1.8rem;
+            color: #000;
+            margin-bottom: 25px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-left: 5px solid #f4db31;
+            padding-left: 15px;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #fcfcfc;
+        }
+
+        .form-control-custom:focus {
+            border-color: #f4db31;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(244, 219, 49, 0.2);
+            outline: none;
         }
 
         .send_bt button {
@@ -105,8 +154,20 @@
             text-transform: uppercase;
             cursor: pointer;
             transition: 0.3s;
+            border-radius: 8px;
+            font-size: 1.1rem;
         }
         .send_bt button:hover { background-color: #f4db31 !important; color: #000 !important; }
+
+        /* --- OTROS COMPONENTES --- */
+        .taxi_main {
+            border: 3px solid #000000;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
 
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
         .sr-only-focusable:focus { position: static; width: auto; height: auto; background-color: #f4db31; color: #000; padding: 20px; z-index: 1000; display: block; text-align: center; font-weight: bold; }
@@ -158,21 +219,27 @@
                     </div>
                     <div class="col-md-6">
                         <div class="contact_bg">
-                            <h2 class="request_text">Reserva tu viaje ahora</h2>
+                            <h2 class="request_text">Reserva tu viaje</h2>
                             <form id="reservaForm">
                                 <div class="form-group">
-                                    <label for="origen" style="font-weight: bold;">Punto de Origen:</label>
-                                    <input type="text" id="origen" class="form-control" placeholder="Ej: Calle Mayor 1" required>
+                                    <label for="origen">
+                                        <i class="fa fa-map-marker" aria-hidden="true"></i> Punto de Origen:
+                                    </label>
+                                    <input type="text" id="origen" class="form-control-custom" placeholder="Ej: Calle Mayor 1" required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="destino" style="font-weight: bold;">Punto de Destino:</label>
-                                    <input type="text" id="destino" class="form-control" placeholder="Ej: Hospital General" required>
+                                    <label for="destino">
+                                        <i class="fa fa-location-arrow" aria-hidden="true"></i> Punto de Destino:
+                                    </label>
+                                    <input type="text" id="destino" class="form-control-custom" placeholder="Ej: Hospital General" required>
                                 </div>
                                 <div class="send_bt">
-                                    <button type="submit" id="btnBuscar">BUSCAR VEHÍCULO DISPONIBLE</button>
+                                    <button type="submit" id="btnBuscar">
+                                        <i class="fa fa-search"></i> BUSCAR VEHÍCULO DISPONIBLE
+                                    </button>
                                 </div>
                             </form>
-                            <div id="mensajeEstado" style="margin-top: 15px; font-weight: bold; text-align: center;"></div>
+                            <div id="mensajeEstado" style="margin-top: 20px; font-weight: bold; text-align: center; min-height: 24px; padding: 10px; border-radius: 5px;"></div>
                         </div>
                     </div>
                 </div>
@@ -229,15 +296,21 @@
             const origen = document.getElementById('origen').value;
 
             btn.disabled = true;
-            btn.innerText = "BUSCANDO VEHÍCULO...";
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> BUSCANDO VEHÍCULO...';
+            
             mensaje.innerText = "Conectando con conductores cerca de su ubicación...";
+            mensaje.style.backgroundColor = "#e7f3ff";
             mensaje.style.color = "#0056b3";
+            mensaje.style.border = "1px solid #b8daff";
 
             setTimeout(() => {
                 mensaje.innerText = "¡ÉXITO! Un vehículo adaptado llegará a " + origen + " en 5 minutos.";
-                mensaje.style.color = "green";
+                mensaje.style.backgroundColor = "#d4edda";
+                mensaje.style.color = "#155724";
+                mensaje.style.border = "1px solid #c3e6cb";
+                
                 btn.disabled = false;
-                btn.innerText = "BUSCAR OTRA VEZ";
+                btn.innerHTML = '<i class="fa fa-search"></i> BUSCAR OTRA VEZ';
             }, 2500);
         });
 
